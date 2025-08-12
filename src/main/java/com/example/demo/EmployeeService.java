@@ -2,6 +2,7 @@ package com.example.demo;
 
 import com.example.demo.dto.EmployeeRequest;
 import com.example.demo.dto.EmployeeResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,13 +10,10 @@ import java.util.List;
 
 @Service // make this a Spring bean
 @Transactional // wrap public methods in a DB transaction
+@RequiredArgsConstructor
 public class EmployeeService {
 
     private final EmployeeRepository repo;
-
-    public EmployeeService(EmployeeRepository repo) {
-        this.repo = repo;
-    }
 
     // CREATE
     public EmployeeResponse create(EmployeeRequest req) {
